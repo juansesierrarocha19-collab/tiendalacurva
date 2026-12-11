@@ -1,0 +1,938 @@
+<meta name="description" content="Tienda La Curva en Floridablanca / Bucaramanga (Cl 62A #17 - 09). 20 años de tradición llevando frutas, verduras, abarrotes y domicilios rápidos hasta las 10:00 p.m.">
+    
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0f7f4',
+                            100: '#dcece4',
+                            600: '#2d6a4f',
+                            700: '#1B4332',
+                            800: '#143326',
+                            900: '#0d2219',
+                        },
+                        terracotta: {
+                            50: '#fdf3f0',
+                            100: '#fae3dc',
+                            500: '#e06d4b',
+                            600: '#D95D39',
+                            700: '#b84726',
+                        },
+                        cream: {
+                            50: '#FAF8F5',
+                            100: '#F3EFEA',
+                            200: '#E7E0D6',
+                        },
+                        whatsapp: {
+                            500: '#25D366',
+                            600: '#1ebe5d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-stone-800 antialiased selection:bg-forest-700 selection:text-white">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo y Nombre -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-forest-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl text-stone-900 tracking-tight block leading-none">
+                            Tienda <span class="text-forest-700">La Curva</span>
+                        </span>
+                        <span class="text-xs font-semibold text-terracotta-600 flex items-center gap-1.5 mt-1">
+                            <span class="w-2 h-2 rounded-full bg-whatsapp-500 inline-block animate-pulse"></span>
+                            20 años en tu barrio
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+                    <a href="#productos" class="hover:text-forest-700 transition-colors">Productos</a>
+                    <a href="#domicilios" class="hover:text-forest-700 transition-colors">Domicilios</a>
+                    <a href="#resenas" class="hover:text-forest-700 transition-colors">Reseñas (4.5 ★)</a>
+                    <a href="#ubicacion" class="hover:text-forest-700 transition-colors">Ubicación</a>
+                </nav>
+
+                <!-- Botones Acción Header -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Botón Ver Lista -->
+                    <a href="#mi-lista" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-800 font-semibold text-sm flex items-center gap-2 transition-colors border border-stone-200">
+                        <i class="fa-solid fa-clipboard-list text-terracotta-600"></i>
+                        <span class="hidden lg:inline">Mi Lista</span>
+                        <span id="nav-cart-count" class="bg-terracotta-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </a>
+
+                    <!-- Botón Pedir por WhatsApp -->
+                    <a href="https://wa.me/573045552497?text=Hola%20Tienda%20La%20Curva,%20quisiera%20hacer%20un%20pedido%20a%20domicilio" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-bold text-sm flex items-center gap-2 shadow-sm hover:shadow transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">Pedir por WhatsApp</span>
+                        <span class="sm:hidden">Pedir</span>
+                    </a>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-stone-600 hover:bg-stone-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#productos" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-forest-50 hover:text-forest-700">Productos y Lista de Mercado</a>
+            <a href="#domicilios" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-forest-50 hover:text-forest-700">Domicilios y Horarios</a>
+            <a href="#resenas" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-forest-50 hover:text-forest-700">Reseñas en Google (4.5 ★)</a>
+            <a href="#ubicacion" class="mobile-link block px-3 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-forest-50 hover:text-forest-700">Ubicación y Contacto</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (PORTADA) ==================== -->
+    <section id="inicio" class="relative overflow-hidden bg-forest-700 text-white pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <!-- Decoración sutil de fondo -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta-600 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-emerald-400 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Columna Izquierda: Texto Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Badge Superior -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full text-xs sm:text-sm">
+                        <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                            ★ 4.5 en Google
+                        </span>
+                        <span class="text-white/40">·</span>
+                        <span class="text-emerald-100 font-semibold">
+                            Abierto hasta las 10:00 p.m.
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] leading-[1.12] tracking-tight">
+                        20 años llevando frescura, confianza y lo mejor del mercado <span class="text-amber-300">directo a tu mesa.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-emerald-50/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Tu tienda de alimentación de siempre en <strong class="text-white">Floridablanca y Bucaramanga</strong>. Atención cercana de barrio, surtido completo de víveres frescos y entrega a domicilio rápida para que no te falte nada en casa.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/573045552497?text=Hola%20Tienda%20La%20Curva,%20quisiera%20hacer%20un%20pedido%20a%20domicilio" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold text-base flex items-center justify-center gap-3 shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Pedir por WhatsApp</span>
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Cl+62A+%2317-09,+Floridablanca,+Santander,+Colombia" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-base flex items-center justify-center gap-2.5 transition-all">
+                            <i class="fa-solid fa-location-dot text-terracotta-500"></i>
+                            <span>Cómo llegar (Cl 62A #17-09)</span>
+                        </a>
+                    </div>
+
+                    <!-- Barra de Garantías -->
+                    <div class="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/15 text-left">
+                        <div class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded-2xl">
+                            <i class="fa-solid fa-award text-amber-300 text-lg"></i>
+                            <div>
+                                <p class="text-sm font-bold text-white leading-tight">20 años de tradición</p>
+                                <p class="text-xs text-emerald-100/80">Respaldo en el barrio</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded-2xl">
+                            <i class="fa-solid fa-motorcycle text-terracotta-500 text-lg"></i>
+                            <div>
+                                <p class="text-sm font-bold text-white leading-tight">Domicilios rápidos</p>
+                                <p class="text-xs text-emerald-100/80">Directo a tu puerta</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded-2xl">
+                            <i class="fa-regular fa-clock text-whatsapp-500 text-lg"></i>
+                            <div>
+                                <p class="text-sm font-bold text-white leading-tight">Abierto hasta 10 p.m.</p>
+                                <p class="text-xs text-emerald-100/80">Todos los días</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Visual Fresca -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-cream-50 text-stone-800 rounded-3xl p-4 sm:p-5 shadow-2xl border border-white/20">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-forest-100">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" 
+                                 alt="Frutas, verduras y víveres frescos en Tienda La Curva"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/1B4332/ffffff?text=Tienda+La+Curva+-+20+Anos';"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 bg-forest-700/95 text-white text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow">
+                                <span class="w-2 h-2 rounded-full bg-whatsapp-500 animate-ping"></span>
+                                Abierto hoy · Cierra 10:00 p.m.
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur text-stone-900 px-3.5 py-2 rounded-xl shadow-md text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                4.5 ★ en Google Maps
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 flex items-center justify-between px-1">
+                            <div>
+                                <p class="font-display font-bold text-stone-900 text-base">Mercado de Barrio Completo</p>
+                                <p class="text-xs text-stone-500">Cl 62A #17 - 09 · Tel: 304 555 2497</p>
+                            </div>
+                            <a href="#productos" class="px-3.5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                <span>Hacer lista</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN: POR QUÉ ELEGIRNOS ==================== -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-stone-200/70">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold uppercase tracking-wider mb-3">
+                Tu Aliado Diario
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-stone-900">
+                ¿Por qué elegir Tienda La Curva?
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Tarjeta 1: 20 años de respaldo -->
+            <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-stone-900 mb-2.5">20 años de respaldo en el barrio</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Dos décadas sirviendo a las familias de Floridablanca y Bucaramanga con productos seleccionados, precios justos y la confianza de atenderte siempre por tu nombre.
+                </p>
+            </div>
+
+            <!-- Tarjeta 2: Entrega a domicilio -->
+            <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-stone-900 mb-2.5">Domicilios sin complicaciones</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    ¿No quieres cargar bolsas o te faltó un ingrediente mientras cocinas? Arma tu lista en segundos y te la enviamos rápido hasta la puerta de tu casa.
+                </p>
+            </div>
+
+            <!-- Tarjeta 3: Horario extendido -->
+            <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-stone-900 mb-2.5">Horario extendido hasta las 10:00 p.m.</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Abiertos todos los días desde temprano hasta las 10 de la noche para resolver desde el desayuno de la mañana hasta cualquier antojo o necesidad de última hora.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO INTERACTIVO Y LISTA DE PEDIDO ==================== -->
+    <section id="productos" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado de Sección -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-forest-100 text-forest-700 text-xs font-bold uppercase tracking-wider mb-3">
+                Catálogo y Pedido Express
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-stone-900 mb-4">
+                Arma tu lista de mercado y pídela por WhatsApp
+            </h2>
+            <p class="text-stone-600 text-base sm:text-lg">
+                Filtra por categoría, agrega los productos que necesitas o escribe artículos personalizados. Al finalizar, envía tu lista directo a nuestro WhatsApp.
+            </p>
+        </div>
+
+        <!-- Filtros de Categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="category-filters">
+            <button data-category="todos" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-forest-700 text-white shadow-sm">
+                <i class="fa-solid fa-border-all mr-1.5"></i> Todos
+            </button>
+            <button data-category="frutas" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-forest-50 border border-stone-200">
+                <i class="fa-solid fa-apple-whole text-emerald-600 mr-1.5"></i> Frutas y Verduras
+            </button>
+            <button data-category="abarrotes" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-forest-50 border border-stone-200">
+                <i class="fa-solid fa-jar text-amber-600 mr-1.5"></i> Abarrotes y Despensa
+            </button>
+            <button data-category="lacteos" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-forest-50 border border-stone-200">
+                <i class="fa-solid fa-bread-slice text-terracotta-600 mr-1.5"></i> Lácteos y Panadería
+            </button>
+            <button data-category="bebidas" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-forest-50 border border-stone-200">
+                <i class="fa-solid fa-bottle-water text-sky-600 mr-1.5"></i> Bebidas y Mecato
+            </button>
+            <button data-category="aseo" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-forest-50 border border-stone-200">
+                <i class="fa-solid fa-pump-soap text-purple-600 mr-1.5"></i> Aseo del Hogar
+            </button>
+        </div>
+
+        <!-- Layout: Grid de Productos (Izquierda) + Lista de Pedido Interactiva (Derecha) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Grid de Productos -->
+            <div class="lg:col-span-8">
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Renderizado dinámico con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Panel Interactivo: Tu Lista de Mercado -->
+            <aside id="mi-lista" class="lg:col-span-4 bg-white rounded-3xl border-2 border-forest-700/20 shadow-xl p-6 sticky top-24">
+                <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center">
+                            <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-stone-900">Tu Lista de Mercado</h3>
+                            <p class="text-xs text-stone-500">WhatsApp: 304 555 2497</p>
+                        </div>
+                    </div>
+                    <button id="clear-list-btn" type="button" class="text-xs font-semibold text-stone-400 hover:text-red-600 transition-colors hidden">
+                        Vaciar
+                    </button>
+                </div>
+
+                <!-- Lista de ítems agregados -->
+                <div id="order-items-container" class="my-4 max-h-64 overflow-y-auto space-y-2 pr-1">
+                    <div id="empty-list-msg" class="text-center py-6 px-3 bg-cream-50 rounded-2xl border border-dashed border-stone-200">
+                        <i class="fa-regular fa-note-sticky text-2xl text-stone-400 mb-2"></i>
+                        <p class="text-sm text-stone-700 font-semibold">Tu lista está vacía</p>
+                        <p class="text-xs text-stone-500 mt-1">Toca "+ Agregar a mi lista" en los productos o escribe abajo lo que necesites.</p>
+                    </div>
+                </div>
+
+                <!-- Agregar artículo personalizado -->
+                <div class="mb-4">
+                    <label for="custom-item-input" class="block text-xs font-bold text-stone-700 mb-1.5">
+                        Agregar producto personalizado:
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-item-input" placeholder="Ej: 1 libra de tomate, 1 pan tajado..." 
+                               class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20 bg-cream-50">
+                        <button type="button" id="add-custom-btn" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-sm font-bold shrink-0 transition-colors">
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dirección de entrega -->
+                <div class="mb-5">
+                    <label for="delivery-address-input" class="block text-xs font-bold text-stone-700 mb-1.5">
+                        Dirección de entrega:
+                    </label>
+                    <input type="text" id="delivery-address-input" placeholder="Ej: Calle 62A #17-25, Apto 201..." 
+                           class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-200 focus:outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20 bg-cream-50">
+                </div>
+
+                <!-- Botón Enviar Pedido por WhatsApp -->
+                <button type="button" id="send-whatsapp-order" 
+                        class="w-full py-3.5 px-5 rounded-2xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-whatsapp-500/25 transition-all">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Enviar pedido por WhatsApp</span>
+                </button>
+                <p class="text-[11px] text-center text-stone-500 mt-2.5">
+                    Te confirmamos disponibilidad y valor total al instante por chat.
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ==================== BANNER SERVICIO A DOMICILIO Y HORARIOS ==================== -->
+    <section id="domicilios" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="rounded-3xl bg-terracotta-600 text-white p-8 sm:p-12 shadow-xl relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-x-10 translate-y-10">
+                <i class="fa-solid fa-motorcycle text-[14rem]"></i>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-black/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-clock"></i> Abierto todos los días · Cierra 10:00 p.m.
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+                        ¿Se te olvidó algo para la cena o el desayuno? ¡Te lo llevamos a domicilio!
+                    </h2>
+                    <p class="text-white/95 text-base sm:text-lg max-w-2xl">
+                        En <strong>Tienda La Curva</strong> llevamos 20 años resolviendo las compras diarias de nuestros vecinos. Escríbenos al WhatsApp o llámanos y recibe tu pedido rápido en Floridablanca y Bucaramanga.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+                    <a href="https://wa.me/573045552497?text=Hola%20Tienda%20La%20Curva,%20quisiera%20pedir%20un%20domicilio" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-4 px-6 rounded-2xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold text-center flex items-center justify-center gap-2.5 shadow-md transition-transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Pedir por WhatsApp</span>
+                    </a>
+                    <a href="tel:+573045552497" 
+                       class="w-full py-3.5 px-6 rounded-2xl bg-white text-terracotta-700 hover:bg-cream-50 font-extrabold text-center flex items-center justify-center gap-2.5 transition-colors">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Llamar: 304 555 2497</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OPINIONES Y TRAYECTORIA DE 20 AÑOS ==================== -->
+    <section id="resenas" class="py-16 lg:py-24 bg-cream-100 border-y border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+                        Prueba Social y Confianza
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-stone-900">
+                        Lo que dicen nuestros vecinos en Google
+                    </h2>
+                </div>
+
+                <!-- Tarjeta Resumen Calificación Google -->
+                <div class="bg-white px-6 py-4 rounded-2xl border border-stone-200 shadow-sm flex items-center gap-4 self-start md:self-auto">
+                    <div class="font-display font-extrabold text-4xl text-stone-900">4.5</div>
+                    <div>
+                        <div class="flex text-amber-400 text-base gap-0.5">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-xs text-stone-500 font-semibold mt-0.5">4.5 ★ en Google (2 opiniones verificadas)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Reseñas Reales e Historia de 20 Años -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reseña 1: Javier Serrano Esteban -->
+                <article class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-terracotta-600 text-white font-bold flex items-center justify-center text-base">
+                                    JS
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-stone-900 text-sm">Javier Serrano Esteban</h3>
+                                    <p class="text-xs text-amber-800 font-semibold">Local Guide · 130 opiniones · 105 fotos</p>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-stone-300 text-lg"></i>
+                        </div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-3">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            "Excelente atención y surtido completo para el día a día. Un punto de referencia confiable en el sector, con horario cómodo hasta las 10 de la noche."
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-award text-amber-500"></i> Reseña verificada · Google Local Guide
+                    </div>
+                </article>
+
+                <!-- Reseña 2: Alfonso Toloza Carvajal -->
+                <article class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-forest-700 text-white font-bold flex items-center justify-center text-base">
+                                    AT
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-stone-900 text-sm">Alfonso Toloza Carvajal</h3>
+                                    <p class="text-xs text-stone-500 font-medium">Cliente verificado · 5 opiniones</p>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-stone-300 text-lg"></i>
+                        </div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-3">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star text-stone-300"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            "Muy buena tienda de barrio, encuentra uno todo lo necesario para el hogar y siempre atienden con muy buen servicio y amabilidad."
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600"></i> Opinión verificada en Google Maps
+                    </div>
+                </article>
+
+                <!-- Historia Breve: 20 Años en Floridablanca y Bucaramanga -->
+                <article class="bg-forest-700 text-white p-6 rounded-3xl shadow-md flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2 bg-white/10 text-amber-300 px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fa-solid fa-store"></i> Nuestra Historia
+                        </div>
+                        <h3 class="font-display font-bold text-xl leading-snug">20 años creciendo junto a Floridablanca y Bucaramanga</h3>
+                        <p class="text-emerald-50/90 text-sm leading-relaxed">
+                            Durante dos décadas, en <strong>Tienda La Curva</strong> hemos visto crecer familias enteras. Lo que empezó como el punto de encuentro del barrio para el pan y la leche, hoy mantiene la misma esencia: saludar por el nombre, ofrecer productos frescos y responder con honestidad en la misma esquina de siempre.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Tienda+La+Curva+Cl+62A+17+09+Floridablanca+Santander" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-white text-forest-800 hover:bg-cream-50 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-brands fa-google"></i>
+                            <span>Ver ficha en Google Maps</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== UBICACIÓN Y CONTACTO ==================== -->
+    <section id="ubicacion" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            
+            <!-- Información de Contacto y Horarios -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-forest-100 text-forest-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        Ubicación y Contacto
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-stone-900 mb-4">
+                        Visítanos o pide tu domicilio hoy
+                    </h2>
+                    <p class="text-stone-600 text-base">
+                        Estamos ubicados estratégicamente entre Bucaramanga y Floridablanca, listos para atenderte en tienda o enviarte tu pedido hasta la puerta.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Dirección y Plus Code -->
+                    <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-location-dot text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-stone-900 text-sm">Dirección Exacta</h3>
+                            <p class="text-stone-700 text-sm mt-0.5">Cl 62A #17 - 09, Bucaramanga, Floridablanca, Santander</p>
+                            <p class="text-xs text-stone-500 font-mono mt-1">Plus Code: 3WW5+W2 Floridablanca, Santander</p>
+                        </div>
+                    </div>
+
+                    <!-- Horarios y Horas Pico -->
+                    <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                            <i class="fa-regular fa-clock text-lg"></i>
+                        </div>
+                        <div class="w-full">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-stone-900 text-sm">Horario de Atención</h3>
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Todos los días</span>
+                            </div>
+                            <p class="text-stone-800 font-semibold text-sm mt-0.5">Abierto · Cierra a las 10:00 p.m.</p>
+                            <p class="text-xs text-stone-500 mt-1">Horas pico habituales: 9:00 a.m. y 6:00 p.m.</p>
+                        </div>
+                    </div>
+
+                    <!-- Teléfono y WhatsApp con botón Copiar -->
+                    <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-stone-900 text-sm">Teléfono y WhatsApp</h3>
+                                <a href="tel:+573045552497" class="text-base font-extrabold text-forest-700 hover:underline">304 555 2497</a>
+                            </div>
+                        </div>
+                        <button type="button" id="copy-phone-btn" 
+                                class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botones Abrir en Google Maps y Llamar ahora -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Cl+62A+%2317-09,+Floridablanca,+Santander,+Colombia" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="py-3.5 px-5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-md transition-all">
+                        <i class="fa-solid fa-diamond-turn-right text-amber-400 text-base"></i>
+                        <span>Abrir en Google Maps</span>
+                    </a>
+                    <a href="tel:+573045552497" 
+                       class="py-3.5 px-5 rounded-2xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-md transition-all">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>Llamar ahora</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mapa Embebido Google Maps -->
+            <div class="lg:col-span-7">
+                <div class="w-full h-[380px] lg:h-full min-h-[420px] rounded-3xl overflow-hidden border border-stone-200 shadow-lg bg-stone-100 relative">
+                    <iframe 
+                        title="Ubicación de Tienda La Curva - Cl 62A #17-09 Floridablanca Santander"
+                        src="https://maps.google.com/maps?q=Cl%2062A%20%2317-09%20Floridablanca%20Santander&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full border-0"
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-stone-900 text-stone-300 pt-14 pb-24 sm:pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-stone-800">
+                <!-- Columna 1: Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-forest-700 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-xl text-white block leading-none">Tienda La Curva</span>
+                            <span class="text-xs text-amber-400 font-semibold">20 años de tradición en el barrio</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Tienda de alimentación y mercado de barrio en Floridablanca y Bucaramanga. Calidad fresca, atención cercana y entrega a domicilio rápida hasta las 10:00 p.m.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#productos" class="hover:text-white transition-colors">Catálogo y Lista de Mercado</a></li>
+                        <li><a href="#domicilios" class="hover:text-white transition-colors">Entregas a Domicilio</a></li>
+                        <li><a href="#resenas" class="hover:text-white transition-colors">Reseñas en Google (4.5 ★)</a></li>
+                        <li><a href="#ubicacion" class="hover:text-white transition-colors">Ubicación y Horarios</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto Directo -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-terracotta-500 mt-1"></i>
+                            <span>Cl 62A #17 - 09, Bucaramanga, Floridablanca, Santander (Plus Code: 3WW5+W2)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-whatsapp-500"></i>
+                            <a href="tel:+573045552497" class="hover:text-white font-bold">304 555 2497</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-amber-400"></i>
+                            <span>Abierto todos los días · Cierra 10:00 p.m.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>© <span id="current-year"></span> Tienda La Curva · 20 años sirviendo a nuestra comunidad en Floridablanca y Bucaramanga.</p>
+                <p>Compra en tienda · Entrega a domicilio rápida</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <a href="https://wa.me/573045552497?text=Hola%20Tienda%20La%20Curva,%20quisiera%20hacer%20un%20pedido%20a%20domicilio" 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Pedir por WhatsApp"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <span class="text-xs sm:text-sm">Pedir ahora</span>
+    </a>
+
+    <!-- ==================== NOTIFICACIÓN TOAST (SIN ALERT) ==================== -->
+    <div id="toast-notification" class="fixed bottom-24 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 border border-stone-700">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-text">Acción completada</span>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Año actual en footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Menú móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Sistema de notificaciones Toast (reemplaza alert)
+            const toastEl = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            let toastTimeout;
+
+            function showToast(message) {
+                toastText.textContent = message;
+                toastEl.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+                }, 2800);
+            }
+
+            // Catálogo de productos básicos típicos de tienda de barrio santandereana
+            const productsData = [
+                { id: 1, name: 'Plátano Maduro / Verde', unit: 'Por unidad o libra', category: 'frutas', icon: 'fa-carrot', color: 'text-amber-600 bg-amber-50' },
+                { id: 2, name: 'Tomate Chonto y Cebolla', unit: 'Por libra fresca', category: 'frutas', icon: 'fa-apple-whole', color: 'text-red-600 bg-red-50' },
+                { id: 3, name: 'Papa Pastusa / Criolla', unit: 'Por libra o kilo', category: 'frutas', icon: 'fa-seedling', color: 'text-emerald-600 bg-emerald-50' },
+                { id: 4, name: 'Frutas de Temporada', unit: 'Banano, mango, papaya, limón', category: 'frutas', icon: 'fa-lemon', color: 'text-lime-600 bg-lime-50' },
+                { id: 5, name: 'Arroz Blanco de Primera', unit: 'Libra / Kilo / Arroba', category: 'abarrotes', icon: 'fa-bowl-rice', color: 'text-stone-700 bg-stone-100' },
+                { id: 6, name: 'Huevos Frescos AA', unit: 'Unidad / Cubeta x30', category: 'abarrotes', icon: 'fa-egg', color: 'text-orange-600 bg-orange-50' },
+                { id: 7, name: 'Aceite de Cocina', unit: '500 ml / 1000 ml / 3000 ml', category: 'abarrotes', icon: 'fa-bottle-droplet', color: 'text-yellow-600 bg-yellow-50' },
+                { id: 8, name: 'Granos, Pasta y Panela', unit: 'Fríjol, lenteja, espagueti, panela', category: 'abarrotes', icon: 'fa-jar', color: 'text-amber-700 bg-amber-50' },
+                { id: 9, name: 'Leche Entera / Deslactosada', unit: 'Bolsa o caja x 1 Litro', category: 'lacteos', icon: 'fa-cow', color: 'text-sky-600 bg-sky-50' },
+                { id: 10, name: 'Queso Campesino / Cuajada', unit: 'Por libra o bloque', category: 'lacteos', icon: 'fa-cheese', color: 'text-yellow-600 bg-yellow-50' },
+                { id: 11, name: 'Pan Fresco y Arepas', unit: 'Pan de bono, tajado, arepa santandereana', category: 'lacteos', icon: 'fa-bread-slice', color: 'text-orange-700 bg-orange-50' },
+                { id: 12, name: 'Gaseosas y Jugos', unit: 'Personal / 1.5L / 2.5L / Hit', category: 'bebidas', icon: 'fa-bottle-water', color: 'text-blue-600 bg-blue-50' },
+                { id: 13, name: 'Agua en Botella o Bolsa', unit: '600 ml / 6 Litros', category: 'bebidas', icon: 'fa-glass-water', color: 'text-cyan-600 bg-cyan-50' },
+                { id: 14, name: 'Jabón, Detergente y Cloro', unit: 'Para ropa y loza', category: 'aseo', icon: 'fa-pump-soap', color: 'text-purple-600 bg-purple-50' },
+                { id: 15, name: 'Papel Higiénico y Aseo Personal', unit: 'Rollos, crema dental, jabón baño', category: 'aseo', icon: 'fa-toilet-paper', color: 'text-indigo-600 bg-indigo-50' }
+            ];
+
+            let currentCategory = 'todos';
+            // Estructura de la lista: [{ name: string, qty: number }]
+            let orderList = [];
+
+            const productsGrid = document.getElementById('products-grid');
+            const orderItemsContainer = document.getElementById('order-items-container');
+            const emptyListMsg = document.getElementById('empty-list-msg');
+            const navCartCount = document.getElementById('nav-cart-count');
+            const clearListBtn = document.getElementById('clear-list-btn');
+
+            // Renderizar tarjetas de productos
+            function renderProducts() {
+                const filtered = currentCategory === 'todos' 
+                    ? productsData 
+                    : productsData.filter(p => p.category === currentCategory);
+
+                productsGrid.innerHTML = filtered.map(product => `
+                    <div class="bg-white rounded-2xl p-4 border border-stone-200/80 hover:border-forest-600/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl ${product.color} flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid ${product.icon}"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-stone-900 text-base leading-snug">${product.name}</h3>
+                            <p class="text-xs text-stone-500 mt-1">${product.unit}</p>
+                        </div>
+                        <button type="button" onclick="addProductToList('${product.name.replace(/'/g, "\\'")}')"
+                                class="mt-4 w-full py-2 px-3 rounded-xl bg-forest-50 hover:bg-forest-700 text-forest-800 hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors border border-forest-200 hover:border-forest-700">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi lista
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // Filtros de categoría
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => {
+                        b.classList.remove('bg-forest-700', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                    btn.classList.add('bg-forest-700', 'text-white', 'shadow-sm');
+                    
+                    currentCategory = btn.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            // Agregar producto a la lista
+            window.addProductToList = function(name) {
+                const existing = orderList.find(item => item.name.toLowerCase() === name.toLowerCase());
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    orderList.push({ name, qty: 1 });
+                }
+                renderOrderList();
+                showToast(`Agregado: ${name}`);
+            };
+
+            // Modificar cantidad o eliminar ítem
+            window.updateItemQty = function(index, delta) {
+                orderList[index].qty += delta;
+                if (orderList[index].qty <= 0) {
+                    orderList.splice(index, 1);
+                }
+                renderOrderList();
+            };
+
+            // Renderizar panel de lista de pedido
+            function renderOrderList() {
+                const totalItems = orderList.reduce((acc, item) => acc + item.qty, 0);
+                navCartCount.textContent = totalItems;
+
+                if (orderList.length === 0) {
+                    emptyListMsg.classList.remove('hidden');
+                    clearListBtn.classList.add('hidden');
+                    // Limpiar ítems anteriores manteniendo emptyListMsg
+                    Array.from(orderItemsContainer.children).forEach(child => {
+                        if (child.id !== 'empty-list-msg') child.remove();
+                    });
+                    return;
+                }
+
+                emptyListMsg.classList.add('hidden');
+                clearListBtn.classList.remove('hidden');
+
+                // Eliminar nodos previos excepto emptyListMsg
+                Array.from(orderItemsContainer.children).forEach(child => {
+                    if (child.id !== 'empty-list-msg') child.remove();
+                });
+
+                orderList.forEach((item, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 bg-cream-50 px-3 py-2 rounded-xl border border-stone-200/80 text-sm';
+                    row.innerHTML = `
+                        <span class="font-medium text-stone-800 truncate flex-1">${item.name}</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="updateItemQty(${index}, -1)" class="w-6 h-6 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 font-bold text-xs flex items-center justify-center">-</button>
+                            <span class="w-5 text-center font-bold text-xs text-stone-900">${item.qty}</span>
+                            <button type="button" onclick="updateItemQty(${index}, 1)" class="w-6 h-6 rounded-lg bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    `;
+                    orderItemsContainer.appendChild(row);
+                });
+            }
+
+            // Agregar artículo personalizado desde input
+            const customInput = document.getElementById('custom-item-input');
+            const addCustomBtn = document.getElementById('add-custom-btn');
+
+            function handleAddCustomItem() {
+                const val = customInput.value.trim();
+                if (!val) {
+                    showToast('Escribe primero el producto que deseas agregar');
+                    customInput.focus();
+                    return;
+                }
+                window.addProductToList(val);
+                customInput.value = '';
+            }
+
+            addCustomBtn.addEventListener('click', handleAddCustomItem);
+            customInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddCustomItem();
+                }
+            });
+
+            // Vaciar lista
+            clearListBtn.addEventListener('click', () => {
+                orderList = [];
+                renderOrderList();
+                showToast('Lista de pedido vaciada');
+            });
+
+            // Enviar pedido armado por WhatsApp
+            document.getElementById('send-whatsapp-order').addEventListener('click', () => {
+                const address = document.getElementById('delivery-address-input').value.trim();
+                let message = 'Hola *Tienda La Curva*, quisiera hacer el siguiente pedido a domicilio:\n\n';
+
+                if (orderList.length > 0) {
+                    orderList.forEach(item => {
+                        message += `• ${item.qty}x ${item.name}\n`;
+                    });
+                } else {
+                    message += '• Quisiera consultar disponibilidad de productos para un domicilio.\n';
+                }
+
+                if (address) {
+                    message += `\n📍 *Dirección de entrega:* ${address}`;
+                }
+
+                message += '\n\n¡Muchas gracias!';
+
+                const encodedText = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/573045552497?text=${encodedText}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // Copiar número de teléfono al portapapeles (usando execCommand por compatibilidad)
+            document.getElementById('copy-phone-btn').addEventListener('click', () => {
+                const phoneNumber = '304 5552497';
+                const tempInput = document.createElement('input');
+                tempInput.value = phoneNumber;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Número copiado: 304 555 2497');
+                } catch (err) {
+                    showToast('Teléfono: 304 555 2497');
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // Inicializar catálogo
+            renderProducts();
+        });
+    </script>
+</body>
+</html>
